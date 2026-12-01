@@ -1,0 +1,686 @@
+[
+  {
+    "id": "node-czech-republic",
+    "name": "Node: Advanced Light and Electron Microscopy Node Prague CZ",
+    "service_schema": {
+      "about": {
+        "type": "function",
+        "function": {
+          "name": "about",
+          "description": "This Node: country, access routes, how many technologies it lists, approved changes.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "offers": {
+        "type": "function",
+        "function": {
+          "name": "offers",
+          "description": "The technologies this Node lists on the portal.",
+          "parameters": {
+            "properties": {
+              "text": {
+                "default": "",
+                "description": "Optional words to filter, e.g. 'confocal'",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "funding_for_access": {
+        "type": "function",
+        "function": {
+          "name": "funding_for_access",
+          "description": "Funding schemes that can pay for access at this Node.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "propose_change": {
+        "type": "function",
+        "function": {
+          "name": "propose_change",
+          "description": "Propose a correction to the owner of this information. It is NOT applied: it waits until the owner\napproves it. Use it when an answer showed something missing or wrong.",
+          "parameters": {
+            "properties": {
+              "record_id": {
+                "description": "The record the change is about, e.g. 'node:french-bioimaging-node'",
+                "type": "string"
+              },
+              "field": {
+                "description": "Which field, e.g. 'lists_on_the_portal' or 'gives_access_via'",
+                "type": "string"
+              },
+              "proposed_value": {
+                "description": "What it should say",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why: what was missing or wrong, and the evidence",
+                "type": "string"
+              },
+              "proposed_by": {
+                "default": "",
+                "description": "Who proposes it (an agent name or a team), optional",
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id",
+              "field",
+              "proposed_value",
+              "reason"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "proposals": {
+        "type": "function",
+        "function": {
+          "name": "proposals",
+          "description": "The proposals sent to this owner and what the owner decided.",
+          "parameters": {
+            "properties": {
+              "status": {
+                "default": "",
+                "description": "'waiting', 'approved' or 'rejected'; empty for all",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "decide": {
+        "type": "function",
+        "function": {
+          "name": "decide",
+          "description": "For the owner only: approve or reject a proposal. Approved changes show in this owner's answers.",
+          "parameters": {
+            "properties": {
+              "proposal_id": {
+                "description": "e.g. 'p1'",
+                "type": "string"
+              },
+              "approve": {
+                "description": "true to approve, false to reject",
+                "type": "boolean"
+              },
+              "owner_key": {
+                "description": "The owner's key. Only the owner has it.",
+                "type": "string"
+              },
+              "note": {
+                "default": "",
+                "description": "Optional note from the owner",
+                "type": "string"
+              }
+            },
+            "required": [
+              "proposal_id",
+              "approve",
+              "owner_key"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "eric-hub",
+    "name": "Consortium hub",
+    "service_schema": {
+      "about": {
+        "type": "function",
+        "function": {
+          "name": "about",
+          "description": "Start here. What the consortium hub holds, which Node services exist, and how to answer.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "find_technology": {
+        "type": "function",
+        "function": {
+          "name": "find_technology",
+          "description": "Find technologies in the consortium's catalogue, with category and ontology term.",
+          "parameters": {
+            "properties": {
+              "text": {
+                "description": "Technique name or abbreviation, e.g. 'cryo-ET', 'light sheet'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "technologies_in": {
+        "type": "function",
+        "function": {
+          "name": "technologies_in",
+          "description": "All technologies in a category or sub-category.",
+          "parameters": {
+            "properties": {
+              "category": {
+                "description": "A category or sub-category, e.g. 'fluorescence nanoscopy'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "category"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "who_to_ask": {
+        "type": "function",
+        "function": {
+          "name": "who_to_ask",
+          "description": "Which Nodes list this technology on the portal, and which Node service to ask for details.",
+          "parameters": {
+            "properties": {
+              "technology_id": {
+                "description": "From find_technology, e.g. 'tech:light-sheet-fluorescence-microscopy-lsfm'",
+                "type": "string"
+              },
+              "country": {
+                "default": "",
+                "description": "Optional country, e.g. 'sweden'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "technology_id"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "nodes_in": {
+        "type": "function",
+        "function": {
+          "name": "nodes_in",
+          "description": "The Nodes in a country, and their services.",
+          "parameters": {
+            "properties": {
+              "country": {
+                "description": "e.g. 'france'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "funding": {
+        "type": "function",
+        "function": {
+          "name": "funding",
+          "description": "Funding schemes, filtered by who can apply or by Node.",
+          "parameters": {
+            "properties": {
+              "open_to": {
+                "default": "",
+                "description": "Applicant type, e.g. 'early career', 'sme'",
+                "type": "string"
+              },
+              "node_id": {
+                "default": "",
+                "description": "Optional Node record id: schemes that can pay for access there",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "training": {
+        "type": "function",
+        "function": {
+          "name": "training",
+          "description": "Training events and resources, newest first.",
+          "parameters": {
+            "properties": {
+              "text": {
+                "default": "",
+                "description": "Words in the title or a technology name",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "repositories": {
+        "type": "function",
+        "function": {
+          "name": "repositories",
+          "description": "Image data repositories.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "structure": {
+        "type": "function",
+        "function": {
+          "name": "structure",
+          "description": "The shared structure every partner follows: cards (kinds of things), routes (relations), groups.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "vocabulary": {
+        "type": "function",
+        "function": {
+          "name": "vocabulary",
+          "description": "The shared terms of one word list.",
+          "parameters": {
+            "properties": {
+              "card": {
+                "description": "A card id or label from structure(), e.g. 'funding-type'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "card"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "questions": {
+        "type": "function",
+        "function": {
+          "name": "questions",
+          "description": "Example questions researchers ask, and why they matter.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "propose_change": {
+        "type": "function",
+        "function": {
+          "name": "propose_change",
+          "description": "Propose a correction to the owner of this information. It is NOT applied: it waits until the owner\napproves it. Use it when an answer showed something missing or wrong.",
+          "parameters": {
+            "properties": {
+              "record_id": {
+                "description": "The record the change is about, e.g. 'node:french-bioimaging-node'",
+                "type": "string"
+              },
+              "field": {
+                "description": "Which field, e.g. 'lists_on_the_portal' or 'gives_access_via'",
+                "type": "string"
+              },
+              "proposed_value": {
+                "description": "What it should say",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why: what was missing or wrong, and the evidence",
+                "type": "string"
+              },
+              "proposed_by": {
+                "default": "",
+                "description": "Who proposes it (an agent name or a team), optional",
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id",
+              "field",
+              "proposed_value",
+              "reason"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "proposals": {
+        "type": "function",
+        "function": {
+          "name": "proposals",
+          "description": "The proposals sent to this owner and what the owner decided.",
+          "parameters": {
+            "properties": {
+              "status": {
+                "default": "",
+                "description": "'waiting', 'approved' or 'rejected'; empty for all",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "decide": {
+        "type": "function",
+        "function": {
+          "name": "decide",
+          "description": "For the owner only: approve or reject a proposal. Approved changes show in this owner's answers.",
+          "parameters": {
+            "properties": {
+              "proposal_id": {
+                "description": "e.g. 'p1'",
+                "type": "string"
+              },
+              "approve": {
+                "description": "true to approve, false to reject",
+                "type": "boolean"
+              },
+              "owner_key": {
+                "description": "The owner's key. Only the owner has it.",
+                "type": "string"
+              },
+              "note": {
+                "default": "",
+                "description": "Optional note from the owner",
+                "type": "string"
+              }
+            },
+            "required": [
+              "proposal_id",
+              "approve",
+              "owner_key"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "node-sweden",
+    "name": "Node: Swedish National Microscopy Infrastructure (NMI)",
+    "service_schema": {
+      "about": {
+        "type": "function",
+        "function": {
+          "name": "about",
+          "description": "This Node: country, access routes, how many technologies it lists, approved changes.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "offers": {
+        "type": "function",
+        "function": {
+          "name": "offers",
+          "description": "The technologies this Node lists on the portal.",
+          "parameters": {
+            "properties": {
+              "text": {
+                "default": "",
+                "description": "Optional words to filter, e.g. 'confocal'",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "funding_for_access": {
+        "type": "function",
+        "function": {
+          "name": "funding_for_access",
+          "description": "Funding schemes that can pay for access at this Node.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "propose_change": {
+        "type": "function",
+        "function": {
+          "name": "propose_change",
+          "description": "Propose a correction to the owner of this information. It is NOT applied: it waits until the owner\napproves it. Use it when an answer showed something missing or wrong.",
+          "parameters": {
+            "properties": {
+              "record_id": {
+                "description": "The record the change is about, e.g. 'node:french-bioimaging-node'",
+                "type": "string"
+              },
+              "field": {
+                "description": "Which field, e.g. 'lists_on_the_portal' or 'gives_access_via'",
+                "type": "string"
+              },
+              "proposed_value": {
+                "description": "What it should say",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why: what was missing or wrong, and the evidence",
+                "type": "string"
+              },
+              "proposed_by": {
+                "default": "",
+                "description": "Who proposes it (an agent name or a team), optional",
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id",
+              "field",
+              "proposed_value",
+              "reason"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "proposals": {
+        "type": "function",
+        "function": {
+          "name": "proposals",
+          "description": "The proposals sent to this owner and what the owner decided.",
+          "parameters": {
+            "properties": {
+              "status": {
+                "default": "",
+                "description": "'waiting', 'approved' or 'rejected'; empty for all",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "decide": {
+        "type": "function",
+        "function": {
+          "name": "decide",
+          "description": "For the owner only: approve or reject a proposal. Approved changes show in this owner's answers.",
+          "parameters": {
+            "properties": {
+              "proposal_id": {
+                "description": "e.g. 'p1'",
+                "type": "string"
+              },
+              "approve": {
+                "description": "true to approve, false to reject",
+                "type": "boolean"
+              },
+              "owner_key": {
+                "description": "The owner's key. Only the owner has it.",
+                "type": "string"
+              },
+              "note": {
+                "default": "",
+                "description": "Optional note from the owner",
+                "type": "string"
+              }
+            },
+            "required": [
+              "proposal_id",
+              "approve",
+              "owner_key"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "node-france",
+    "name": "Node: France-BioImaging Node",
+    "service_schema": {
+      "about": {
+        "type": "function",
+        "function": {
+          "name": "about",
+          "description": "This Node: country, access routes, how many technologies it lists, approved changes.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "offers": {
+        "type": "function",
+        "function": {
+          "name": "offers",
+          "description": "The technologies this Node lists on the portal.",
+          "parameters": {
+            "properties": {
+              "text": {
+                "default": "",
+                "description": "Optional words to filter, e.g. 'confocal'",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "funding_for_access": {
+        "type": "function",
+        "function": {
+          "name": "funding_for_access",
+          "description": "Funding schemes that can pay for access at this Node.",
+          "parameters": {
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "propose_change": {
+        "type": "function",
+        "function": {
+          "name": "propose_change",
+          "description": "Propose a correction to the owner of this information. It is NOT applied: it waits until the owner\napproves it. Use it when an answer showed something missing or wrong.",
+          "parameters": {
+            "properties": {
+              "record_id": {
+                "description": "The record the change is about, e.g. 'node:french-bioimaging-node'",
+                "type": "string"
+              },
+              "field": {
+                "description": "Which field, e.g. 'lists_on_the_portal' or 'gives_access_via'",
+                "type": "string"
+              },
+              "proposed_value": {
+                "description": "What it should say",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why: what was missing or wrong, and the evidence",
+                "type": "string"
+              },
+              "proposed_by": {
+                "default": "",
+                "description": "Who proposes it (an agent name or a team), optional",
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id",
+              "field",
+              "proposed_value",
+              "reason"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "proposals": {
+        "type": "function",
+        "function": {
+          "name": "proposals",
+          "description": "The proposals sent to this owner and what the owner decided.",
+          "parameters": {
+            "properties": {
+              "status": {
+                "default": "",
+                "description": "'waiting', 'approved' or 'rejected'; empty for all",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "decide": {
+        "type": "function",
+        "function": {
+          "name": "decide",
+          "description": "For the owner only: approve or reject a proposal. Approved changes show in this owner's answers.",
+          "parameters": {
+            "properties": {
+              "proposal_id": {
+                "description": "e.g. 'p1'",
+                "type": "string"
+              },
+              "approve": {
+                "description": "true to approve, false to reject",
+                "type": "boolean"
+              },
+              "owner_key": {
+                "description": "The owner's key. Only the owner has it.",
+                "type": "string"
+              },
+              "note": {
+                "default": "",
+                "description": "Optional note from the owner",
+                "type": "string"
+              }
+            },
+            "required": [
+              "proposal_id",
+              "approve",
+              "owner_key"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+]

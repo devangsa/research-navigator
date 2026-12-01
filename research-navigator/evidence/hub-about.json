@@ -1,0 +1,31 @@
+{
+  "what": "The hub of a research-infrastructure consortium: shared structure, vocabulary, technology catalogue, funding, training. It knows which Node to ask; the Nodes own their own information.",
+  "note": "Hackathon demo on public data only (Euro-BioImaging access portal, website, funding page, EDAM-Bioimaging). Not official service information.",
+  "records": {
+    "node": 44,
+    "institution": 199,
+    "technology": 133,
+    "funding-scheme": 33,
+    "image-data-repository": 4,
+    "training-resource": 103,
+    "training-provider": 19
+  },
+  "node_services": [
+    {
+      "node": "node:swedish-national-microscopy-infrastructure-nmi",
+      "service": "node-sweden",
+      "label": "Swedish National Microscopy Infrastructure (NMI)"
+    },
+    {
+      "node": "node:french-bioimaging-node",
+      "service": "node-france",
+      "label": "France-BioImaging Node"
+    },
+    {
+      "node": "node:advanced-light-and-electron-microscopy-node-prague-cz",
+      "service": "node-czech-republic",
+      "label": "Advanced Light and Electron Microscopy Node Prague CZ"
+    }
+  ],
+  "how_to_answer": "Find the technology here, ask who_to_ask, then ask each Node's own service. Cite every fact's source. If something is missing or wrong, propose a change to its owner; never claim it as fact."
+}

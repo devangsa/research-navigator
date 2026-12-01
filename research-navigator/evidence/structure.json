@@ -1,0 +1,658 @@
+{
+  "cards": [
+    {
+      "id": "node",
+      "label": "Node",
+      "description": "A national or regional Euro-BioImaging Node. Researchers get access through a Node.",
+      "terms": 0
+    },
+    {
+      "id": "facility",
+      "label": "Facility",
+      "description": "A lab or core facility that runs technologies. It is part of a Node.",
+      "terms": 0
+    },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "description": "An imaging technology or technique: a named method with what it shows, what samples it takes and what it needs. On the EuBI portal's technology list, in a technique file, or both.",
+      "terms": 0
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "description": "The country a Node is in.",
+      "terms": 25
+    },
+    {
+      "id": "category",
+      "label": "Category",
+      "description": "The top level of the EuBI portal's technology hierarchy.",
+      "terms": 0
+    },
+    {
+      "id": "subcategory",
+      "label": "Sub-category",
+      "description": "The second level of the EuBI portal's technology hierarchy.",
+      "terms": 0
+    },
+    {
+      "id": "technique-family",
+      "label": "Technique family",
+      "description": "A family a technique file groups its techniques in, such as Cryo-ET or Volume EM: how that source's experts group techniques, beside the EuBI portal's sub-categories.",
+      "terms": 0
+    },
+    {
+      "id": "source-list",
+      "label": "Source list",
+      "description": "The list that describes a technology: where its statements come from.",
+      "terms": 0
+    },
+    {
+      "id": "application",
+      "label": "Biological question",
+      "description": "What a researcher wants to learn from the sample: what the technology reads out.",
+      "terms": 0
+    },
+    {
+      "id": "sample-type",
+      "label": "Sample type",
+      "description": "The kind of sample the researcher brings.",
+      "terms": 0
+    },
+    {
+      "id": "resolution-class",
+      "label": "Resolution class",
+      "description": "The level of detail a technology typically reaches, as a class.",
+      "terms": 0
+    },
+    {
+      "id": "three-d",
+      "label": "3D capability",
+      "description": "Whether a technology gives three-dimensional information.",
+      "terms": 0
+    },
+    {
+      "id": "live-compatibility",
+      "label": "Live compatibility",
+      "description": "Whether a technology can image living samples.",
+      "terms": 0
+    },
+    {
+      "id": "speed-class",
+      "label": "Speed class",
+      "description": "How fast a technology records: the time scale of what it can follow.",
+      "terms": 0
+    },
+    {
+      "id": "contrast",
+      "label": "Contrast",
+      "description": "Where the image contrast comes from: a fluorescent label, the sample itself, or both.",
+      "terms": 0
+    },
+    {
+      "id": "entry-type",
+      "label": "Entry type",
+      "description": "What kind of entry this is in its technique file: an imaging technique, or something listed beside the techniques (a preparation step, a mode, a capability).",
+      "terms": 0
+    },
+    {
+      "id": "portfolio-status",
+      "label": "Portfolio status",
+      "description": "Where a technology stands in the Euro-BioImaging portfolio.",
+      "terms": 0
+    },
+    {
+      "id": "review-status",
+      "label": "Review status",
+      "description": "How far a technique file's entry has been checked by experts.",
+      "terms": 0
+    },
+    {
+      "id": "supporting-service",
+      "label": "Supporting service",
+      "description": "A service a technique needs besides the imaging itself, such as image analysis, data storage or a kind of sample preparation.",
+      "terms": 0
+    },
+    {
+      "id": "number-of-labels",
+      "label": "Number of labels",
+      "description": "How many different labels a technique can tell apart in one sample at the same time.",
+      "terms": 0
+    },
+    {
+      "id": "institution",
+      "label": "Institution",
+      "description": "An organisation recognised in its own right, such as a university or research institute, that hosts facilities.",
+      "terms": 0
+    },
+    {
+      "id": "funding-scheme",
+      "label": "Funding scheme",
+      "description": "A source of money that can pay for access to imaging services, with who may apply and what it covers.",
+      "terms": 0
+    },
+    {
+      "id": "training-resource",
+      "label": "Training resource",
+      "description": "A course, event, programme or material that helps people learn imaging or image analysis.",
+      "terms": 0
+    },
+    {
+      "id": "training-provider",
+      "label": "Training provider",
+      "description": "An organisation that offers training resources.",
+      "terms": 0
+    },
+    {
+      "id": "web-content",
+      "label": "Website content",
+      "description": "A page, news post, event or project on the Euro-BioImaging website.",
+      "terms": 0
+    },
+    {
+      "id": "image-data-repository",
+      "label": "Image data repository",
+      "description": "A public archive where image data can be deposited, found and reused.",
+      "terms": 0
+    },
+    {
+      "id": "access-route",
+      "label": "Access route",
+      "description": "The programme through which a Node gives access to its technologies, as the access portal names it.",
+      "terms": 3
+    },
+    {
+      "id": "funding-type",
+      "label": "Funding type",
+      "description": "What kind of funding a scheme is, such as an open call or a research grant.",
+      "terms": 5
+    },
+    {
+      "id": "applicant-type",
+      "label": "Applicant type",
+      "description": "Who is asking for access or funding: where they work and at what stage.",
+      "terms": 12
+    },
+    {
+      "id": "research-topic",
+      "label": "Research topic",
+      "description": "The research area a funding scheme is restricted to, or any topic.",
+      "terms": 5
+    },
+    {
+      "id": "access-step",
+      "label": "Access step",
+      "description": "A stage of getting access to imaging services, from the first consultation to service provision.",
+      "terms": 5
+    },
+    {
+      "id": "way-of-access",
+      "label": "Way of access",
+      "description": "How access is delivered: on site, remotely, both, or as image analysis alone.",
+      "terms": 4
+    },
+    {
+      "id": "user-obligation",
+      "label": "User obligation",
+      "description": "What a user commits to after receiving access.",
+      "terms": 1
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "description": "Who takes part in providing access: the user, staff, Nodes, external experts and others.",
+      "terms": 6
+    },
+    {
+      "id": "data-service",
+      "label": "Data service",
+      "description": "An image data service Euro-BioImaging offers, such as data stewardship, analysis or computing support.",
+      "terms": 18
+    },
+    {
+      "id": "training-purpose",
+      "label": "Training purpose",
+      "description": "What a learner wants to achieve with a training resource.",
+      "terms": 11
+    },
+    {
+      "id": "training-topic",
+      "label": "Training topic",
+      "description": "The technique or field a training resource is about, as an EDAM topic where one fits.",
+      "terms": 54
+    },
+    {
+      "id": "analysis-step",
+      "label": "Analysis step",
+      "description": "A step of image analysis that a training resource teaches.",
+      "terms": 10
+    },
+    {
+      "id": "training-level",
+      "label": "Training level",
+      "description": "How much prior knowledge a training resource expects.",
+      "terms": 4
+    },
+    {
+      "id": "training-audience",
+      "label": "Training audience",
+      "description": "Who a training resource is meant for.",
+      "terms": 8
+    },
+    {
+      "id": "resource-type",
+      "label": "Resource type",
+      "description": "What form a training resource takes, such as a course, webinar or tutorial.",
+      "terms": 17
+    },
+    {
+      "id": "training-delivery",
+      "label": "Training delivery",
+      "description": "How a training resource is delivered: in person, online or both.",
+      "terms": 4
+    },
+    {
+      "id": "training-cost",
+      "label": "Training cost",
+      "description": "Whether taking part in a training resource costs money.",
+      "terms": 3
+    },
+    {
+      "id": "training-eligibility",
+      "label": "Training eligibility",
+      "description": "Who may take part in a training resource.",
+      "terms": 4
+    },
+    {
+      "id": "skill-set",
+      "label": "Skill set",
+      "description": "A group of skills a training programme builds.",
+      "terms": 5
+    },
+    {
+      "id": "content-type",
+      "label": "Content type",
+      "description": "Whether a piece of website content is a page, a news post, an event or a project.",
+      "terms": 4
+    },
+    {
+      "id": "scientific-application",
+      "label": "Scientific application",
+      "description": "A field of science that website content is about, as the website tags it.",
+      "terms": 20
+    }
+  ],
+  "routes": [
+    {
+      "from": "node",
+      "label": "located in",
+      "to": "country"
+    },
+    {
+      "from": "node",
+      "label": "includes",
+      "to": "facility"
+    },
+    {
+      "from": "node",
+      "label": "lists on the portal",
+      "to": "technology"
+    },
+    {
+      "from": "facility",
+      "label": "offers",
+      "to": "technology"
+    },
+    {
+      "from": "technology",
+      "label": "in category",
+      "to": "category"
+    },
+    {
+      "from": "technology",
+      "label": "in sub-category",
+      "to": "subcategory"
+    },
+    {
+      "from": "technology",
+      "label": "described in",
+      "to": "source-list"
+    },
+    {
+      "from": "technology",
+      "label": "suitable for",
+      "to": "application"
+    },
+    {
+      "from": "sample-type",
+      "label": "compatible with",
+      "to": "technology"
+    },
+    {
+      "from": "technology",
+      "label": "reaches",
+      "to": "resolution-class"
+    },
+    {
+      "from": "technology",
+      "label": "has three-dimensional capability",
+      "to": "three-d"
+    },
+    {
+      "from": "technology",
+      "label": "has live compatibility",
+      "to": "live-compatibility"
+    },
+    {
+      "from": "technology",
+      "label": "has speed",
+      "to": "speed-class"
+    },
+    {
+      "from": "technology",
+      "label": "uses contrast",
+      "to": "contrast"
+    },
+    {
+      "from": "technology",
+      "label": "has entry type",
+      "to": "entry-type"
+    },
+    {
+      "from": "technology",
+      "label": "has portfolio status",
+      "to": "portfolio-status"
+    },
+    {
+      "from": "technology",
+      "label": "has review status",
+      "to": "review-status"
+    },
+    {
+      "from": "technology",
+      "label": "needs",
+      "to": "supporting-service"
+    },
+    {
+      "from": "technology",
+      "label": "detects at once",
+      "to": "number-of-labels"
+    },
+    {
+      "from": "technology",
+      "label": "has alternative or complement",
+      "to": "technology"
+    },
+    {
+      "from": "technology",
+      "label": "has prerequisite",
+      "to": "technology"
+    },
+    {
+      "from": "facility",
+      "label": "hosted by",
+      "to": "institution"
+    },
+    {
+      "from": "node",
+      "label": "gives access via",
+      "to": "access-route"
+    },
+    {
+      "from": "funding-scheme",
+      "label": "is a",
+      "to": "funding-type"
+    },
+    {
+      "from": "funding-scheme",
+      "label": "can pay for access at",
+      "to": "node"
+    },
+    {
+      "from": "funding-scheme",
+      "label": "open to",
+      "to": "applicant-type"
+    },
+    {
+      "from": "funding-scheme",
+      "label": "funds research on",
+      "to": "research-topic"
+    },
+    {
+      "from": "funding-scheme",
+      "label": "can fund",
+      "to": "access-step"
+    },
+    {
+      "from": "training-resource",
+      "label": "offered by",
+      "to": "training-provider"
+    },
+    {
+      "from": "training-resource",
+      "label": "helps you",
+      "to": "training-purpose"
+    },
+    {
+      "from": "training-resource",
+      "label": "is about",
+      "to": "training-topic"
+    },
+    {
+      "from": "training-resource",
+      "label": "teaches",
+      "to": "analysis-step"
+    },
+    {
+      "from": "training-resource",
+      "label": "is at level",
+      "to": "training-level"
+    },
+    {
+      "from": "training-resource",
+      "label": "is for",
+      "to": "training-audience"
+    },
+    {
+      "from": "training-resource",
+      "label": "is a",
+      "to": "resource-type"
+    },
+    {
+      "from": "training-resource",
+      "label": "is delivered",
+      "to": "training-delivery"
+    },
+    {
+      "from": "training-resource",
+      "label": "costs",
+      "to": "training-cost"
+    },
+    {
+      "from": "training-resource",
+      "label": "is open to",
+      "to": "training-eligibility"
+    },
+    {
+      "from": "training-resource",
+      "label": "builds",
+      "to": "skill-set"
+    },
+    {
+      "from": "training-resource",
+      "label": "covers technology",
+      "to": "technology"
+    },
+    {
+      "from": "web-content",
+      "label": "is about technology",
+      "to": "technology"
+    },
+    {
+      "from": "web-content",
+      "label": "is about node",
+      "to": "node"
+    },
+    {
+      "from": "web-content",
+      "label": "is about country",
+      "to": "country"
+    },
+    {
+      "from": "web-content",
+      "label": "is about application",
+      "to": "scientific-application"
+    },
+    {
+      "from": "web-content",
+      "label": "is a",
+      "to": "content-type"
+    },
+    {
+      "from": "data-service",
+      "label": "supports deposition in",
+      "to": "image-data-repository"
+    },
+    {
+      "from": "node",
+      "label": "offers access as",
+      "to": "way-of-access"
+    },
+    {
+      "from": "applicant-type",
+      "label": "starts with",
+      "to": "access-step"
+    },
+    {
+      "from": "access-step",
+      "label": "followed by",
+      "to": "access-step"
+    },
+    {
+      "from": "access-step",
+      "label": "fast track to",
+      "to": "access-step"
+    },
+    {
+      "from": "access-step",
+      "label": "carried out by",
+      "to": "role"
+    },
+    {
+      "from": "access-step",
+      "label": "delivered as",
+      "to": "way-of-access"
+    },
+    {
+      "from": "user-obligation",
+      "label": "applies after",
+      "to": "access-step"
+    },
+    {
+      "from": "user-obligation",
+      "label": "binds",
+      "to": "role"
+    },
+    {
+      "from": "data-service",
+      "label": "provided by",
+      "to": "role"
+    },
+    {
+      "from": "data-service",
+      "label": "available as",
+      "to": "way-of-access"
+    },
+    {
+      "from": "technology",
+      "label": "in technique family",
+      "to": "technique-family"
+    },
+    {
+      "from": "technique-family",
+      "label": "matches",
+      "to": "subcategory"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Technology",
+      "cards": [
+        "technology",
+        "instrument",
+        "category",
+        "subcategory",
+        "technique-family",
+        "source-list",
+        "application",
+        "sample-type",
+        "resolution-class",
+        "three-d",
+        "live-compatibility",
+        "speed-class",
+        "contrast",
+        "number-of-labels",
+        "supporting-service",
+        "entry-type",
+        "portfolio-status",
+        "review-status"
+      ]
+    },
+    {
+      "label": "Organisations",
+      "cards": [
+        "node",
+        "facility",
+        "institution",
+        "country"
+      ]
+    },
+    {
+      "label": "Access and funding",
+      "cards": [
+        "access-route",
+        "way-of-access",
+        "applicant-type",
+        "access-step",
+        "user-obligation",
+        "role",
+        "funding-scheme",
+        "funding-type",
+        "research-topic"
+      ]
+    },
+    {
+      "label": "Data services",
+      "cards": [
+        "data-service",
+        "image-data-repository"
+      ]
+    },
+    {
+      "label": "Training",
+      "cards": [
+        "training-resource",
+        "training-provider",
+        "training-purpose",
+        "training-topic",
+        "analysis-step",
+        "training-level",
+        "training-audience",
+        "resource-type",
+        "training-delivery",
+        "training-cost",
+        "training-eligibility",
+        "skill-set"
+      ]
+    },
+    {
+      "label": "Website content",
+      "cards": [
+        "web-content",
+        "content-type",
+        "scientific-application"
+      ]
+    }
+  ]
+}

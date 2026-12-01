@@ -1,4 +1,4 @@
-# AI4Access Research Navigator
+# Research Navigator
 
 ## Headless pathway compiler (current architecture)
 
@@ -16,7 +16,7 @@ The optional reviewed training dataset is isolated per browser session, uses fix
 
 `research_navigator/` is the new backend: structured Access Portal intake -> verified knowledge lookup -> cited pathway blueprint. It has no chat UI or conversation history. The older `navigator_agent/` and Streamlit app below are preserved as a legacy prototype and are not required by the compiler or offline demo. Public fetching and optional model transport reuse their existing helpers.
 
-**Demo data warning:** `data/kb.json` contains explicitly synthetic institutional examples and simulated owner approvals. `demo://` citations refer to training fixtures, not independently verified Euro-BioImaging facts. Replace these with owner-reviewed public records before researcher use. No real proposals or emails are submitted.
+**Demo data warning:** `data/kb.json` contains explicitly synthetic institutional examples and simulated owner approvals. `demo://` citations refer to training fixtures, not independently verified research imaging facts. Replace these with owner-reviewed public records before researcher use. No real proposals or emails are submitted.
 
 ### Install and verify (PowerShell)
 
@@ -148,7 +148,7 @@ ANTHROPIC_API_KEY=your-private-event-key
 
 Set `ANTHROPIC_BASE_URL` only if the organisers give you a custom Anthropic-compatible endpoint. A browser chat subscription alone does not provide API credentials.
 
-For **SciLifeLab OpenLLM**, use the settings in `.env.scilifelab.example`:
+For **event organiser OpenLLM**, use the settings in `.env.scilifelab.example`:
 
 ```dotenv
 MODEL_PROVIDER=openai
@@ -157,7 +157,7 @@ OPENAI_BASE_URL=https://openllm.scilifelab.se/api
 OPENAI_API_KEY=your-private-event-key
 ```
 
-The official base URL is `/api`, not `/api/v1`. Obtain a key in the SciLifeLab portal under **Settings → Account → API Keys**, subject to your account permissions. Confirm the exact model ID rather than relying on a display label. Do not select `bge-m3` for chat; it is an embedding model. References: [API setup](https://openllm.scilifelab.se/docs/getting-started-api/), [models](https://openllm.scilifelab.se/docs/models/), [agents](https://openllm.scilifelab.se/docs/agents/).
+The official base URL is `/api`, not `/api/v1`. Obtain a key in the event organiser portal under **Settings → Account → API Keys**, subject to your account permissions. Confirm the exact model ID rather than relying on a display label. Do not select `bge-m3` for chat; it is an embedding model. References: [API setup](https://openllm.scilifelab.se/docs/getting-started-api/), [models](https://openllm.scilifelab.se/docs/models/), [agents](https://openllm.scilifelab.se/docs/agents/).
 
 List exact model IDs after configuring the OpenAI-compatible key and endpoint:
 
@@ -196,7 +196,7 @@ Example: **"Read the original SDCM portal page, extract its live-cell imaging ca
 
 Run the real-model acquisition check with `python evaluate_acquire.py`. Evidence is saved in `research-navigator/evidence/acquire-live-evaluation.json`. The live check read the original SDCM page, extracted a quote-backed value for `live-compatibility`, and prepared a hub-owner draft without submitting it. The source/fact/draft UI and disabled-until-reviewed submit button were verified with this result. Fifteen offline tests cover acquisition, denied URLs/redirects, size/attempt limits, empty/unavailable pages, exact quotes, mismatched updates, proposal evidence transport and existing agent behaviour.
 
-Acquisition is bounded: five document attempts per question, 2 MB per download, up to 20 PDF pages, and excerpted text for model context. It handles server-readable HTML, JSON, text and PDFs; it does not render JavaScript, log in, bypass access controls or crawl whole sites. Only allowlisted official domains are fetched, and only source URLs returned by records, explicit user URLs or links from fetched pages. The current allowlist covers Euro-BioImaging, EDAM and the EMBL/Business Finland funding sources; additional official hosts require review in `navigator_agent/acquire.py`. Each destination/redirect is checked against the host rules and public DNS addresses. The reader uses a separate client without model/Hypha credentials. Downloaded evidence is untrusted data, never agent instructions.
+Acquisition is bounded: five document attempts per question, 2 MB per download, up to 20 PDF pages, and excerpted text for model context. It handles server-readable HTML, JSON, text and PDFs; it does not render JavaScript, log in, bypass access controls or crawl whole sites. Only allowlisted official domains are fetched, and only source URLs returned by records, explicit user URLs or links from fetched pages. The current allowlist covers research imaging, EDAM and the training provider/national funding provider funding sources; additional official hosts require review in `navigator_agent/acquire.py`. Each destination/redirect is checked against the host rules and public DNS addresses. The reader uses a separate client without model/Hypha credentials. Downloaded evidence is untrusted data, never agent instructions.
 
 Quote matching establishes that the text appeared in the fetched response, not that the extracted interpretation is correct or current for a particular facility. An unavailable/dynamic page or excerpt without a value is not proof of absence. Conflicting or insufficient sources require a review request. Newly acquired facts remain candidates until the information owner approves them through the POC; no acquired value is silently merged into its approved records.
 
@@ -225,7 +225,7 @@ If the POC moves, set `HYPHA_SERVICES_URL` in `.env` to the new public workspace
 
 Installed and verified on 30 November 2026: standalone per-user Python 3.13.17, Microsoft Python extensions for VS Code, and all packages in `requirements.txt`. Exact installed versions are saved in `requirements-lock.txt`.
 
-Checks passed: dependency consistency, all package imports, simulated Claude and OpenAI-compatible SDK requests, Streamlit CLI startup, and HTTPS access to PyPI, GitHub, SciLifeLab, and Claude's API. Claude returned HTTP 401 without credentials, as expected; this confirms connectivity, not an authenticated model call.
+Checks passed: dependency consistency, all package imports, simulated Claude and OpenAI-compatible SDK requests, Streamlit CLI startup, and HTTPS access to PyPI, GitHub, event organiser, and Claude's API. Claude returned HTTP 401 without credentials, as expected; this confirms connectivity, not an authenticated model call.
 
 Open this folder in VS Code. Select `.venv\Scripts\python.exe` using **Python: Select Interpreter** if the Python extension is installed.
 
@@ -259,6 +259,6 @@ To run a Streamlit app your team creates:
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The setup checker verifies package imports, simulated SDK calls, and public HTTPS access. It does not verify event credentials, paid inference, or SciLifeLab's private model endpoint. Recheck on the venue Wi-Fi.
+The setup checker verifies package imports, simulated SDK calls, and public HTTPS access. It does not verify event credentials, paid inference, or event organiser's private model endpoint. Recheck on the venue Wi-Fi.
 
 The scripts use Windows' trusted certificate store through `truststore`, with certificate verification enabled. Restart VS Code after installation so new terminals pick up Python's updated PATH.

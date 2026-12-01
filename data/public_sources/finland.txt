@@ -1,0 +1,2 @@
+SYNTHETIC TRAINING REFERENCE - not an institutional capability claim.
+environmental_control: "20C chamber"

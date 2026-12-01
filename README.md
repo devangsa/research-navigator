@@ -1,4 +1,4 @@
-# AI4Access Research Navigator
+# Research Navigator
 
 An AI-assisted single entry point for discovering Euro-BioImaging services, with a deterministic pathway compiler and owner-governed knowledge curation.
 

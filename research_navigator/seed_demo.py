@@ -20,14 +20,14 @@ def seed(directory):
         values = {'sample_type': sample, 'biological_applications': [goal], 'output_format': fmt}
         technologies.append(base(id, name, values) | dict(modality_category=modality, biological_applications=[goal], capabilities={'sample_type': sample, 'output_format': fmt}))
     nodes, sources = [], []
-    for id, name, country, temperature in [('embl', 'EMBL Node', 'Germany', '28.5C aquatic chamber'), ('sweden', 'Swedish BioImaging / SciLifeLab', 'Sweden', '28.5C aquatic chamber'), ('finland', 'FIN-EuroBioImaging', 'Finland', '20C chamber')]:
+    for id, name, country, temperature in [('embl', 'Training Node A', 'Germany', '28.5C aquatic chamber'), ('sweden', 'Training Node B', 'Sweden', '28.5C aquatic chamber'), ('finland', 'Training Node C', 'Finland', '20C chamber')]:
         nodes.append(base(id, name, {'technology_ids': ['lattice']}) | dict(country=country, facilities=['Synthetic training facility'], technology_ids=['lattice'], capabilities={}))
         text = 'SYNTHETIC TRAINING REFERENCE - not an institutional capability claim.\n' + 'environmental_control: ' + json.dumps(temperature) + '\n'
         (root / (id + '.txt')).write_text(text, encoding='utf-8')
         sources.append({'entity_id': id, 'url': 'demo://ai4access/reference/' + id, 'path': id + '.txt'})
     workflows = [base('bigstitcher', 'Fiji BigStitcher', {'supported_modalities': ['light microscopy']}) | dict(supported_modalities=['light microscopy'], description='Synthetic modality compatibility for stitching demo.')]
     services = [base('omezarr', 'OME-Zarr data hosting', {'supported_formats': ['OME-Zarr']}) | dict(supported_formats=['OME-Zarr'], description='Synthetic hosting service; no real deposit or capacity guarantee.')]
-    kb = dict(demo_notice='All records and approvals are SYNTHETIC fixtures. Not verified Euro-BioImaging service claims.', technologies=technologies, nodes=nodes, analysis_workflows=workflows, data_services=services,
+    kb = dict(demo_notice='All records and approvals are SYNTHETIC fixtures. Not verified real-world service claims.', technologies=technologies, nodes=nodes, analysis_workflows=workflows, data_services=services,
         schema_fields=[dict(field_name=k, entity_type='Technology', data_type='string', description='Synthetic controlled vocabulary / format', approval_status=status) for k in ('sample_type', 'output_format')])
     store.write('kb.json', kb)
     store.write('sources.json', sources)

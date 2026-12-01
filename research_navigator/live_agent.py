@@ -52,7 +52,7 @@ def run_live_agent(problem_text, applicant=None, source=None, on_event=None):
         trace.append(item)
         if on_event:
             on_event(item)
-    event('Connecting to current public Hypha services')
+    event('Connecting to current public knowledge services')
     source = source or HyphaSource.current()
     def read(service, tool, **args):
         event('Reading source', service=service, tool=tool, arguments=args)

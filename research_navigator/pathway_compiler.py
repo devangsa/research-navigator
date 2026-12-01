@@ -269,7 +269,7 @@ class PathwayCompiler:
     @staticmethod
     def _portal_handoff(request, result):
         # These labels are thematic leads requested by the demo, not funding awards.
-        programmes = ['Euro-BioImaging Open Access', 'AI4Access Guided Pathway']
+        programmes = ['Open Access enquiry', 'Guided Pathway']
         words = set(re.findall(r'[a-z0-9]+', (request.biological_goal + ' ' + request.sample_type).lower()))
         for programme, keywords in (
             ('canSERV', {'oncology', 'cancer', 'tumor', 'tumour', 'tumors', 'tumours'}),
@@ -284,7 +284,7 @@ class PathwayCompiler:
             'eligible_node_ids': [r.id for r in result.qualifying_nodes],
             'technical_feasibility_check_required': True,
             'suggested_funding_programmes': programmes,
-            'funding_status': 'Thematic suggestions only; not verified open calls or eligibility decisions. AI4Access Guided Pathway is a demo pathway label.',
+            'funding_status': 'Thematic suggestions only; not verified open calls or eligibility decisions. Guided Pathway is a demo pathway label.',
             'next_action': 'Submit pre-filled technical feasibility request to selected Node(s)',
             'submission_status': 'Prepared locally; not submitted. Select Nodes and confirm details in the portal.',
         }

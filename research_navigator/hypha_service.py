@@ -46,7 +46,7 @@ async def serve(url, workspace=None):
     if os.getenv('HYPHA_TOKEN'):
         config['token'] = os.environ['HYPHA_TOKEN']
     server = await connect_to_server(config)
-    await server.register_service({'id': 'ai4access-navigator', 'name': 'AI4Access Pathway Compiler',
+    await server.register_service({'id': 'ai4access-navigator', 'name': 'Research Pathway Compiler',
         'config': {'visibility': 'protected', 'require_context': True}, **endpoints(remote=True)})
     print('Registered protected ai4access-navigator service; owner review requires authenticated identity.')
     await asyncio.Event().wait()

@@ -1,4 +1,4 @@
-# AI4Access Research Navigator — hackathon pitch
+#  Research Navigator — hackathon pitch
 
 ## Problem
 

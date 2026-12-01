@@ -225,3 +225,11 @@ __marimo__/
 # IDEs
 .idea/
 .vscode/
+
+# Navigator local runtime
+.setup/
+.env.*
+!.env.example
+data/.store.lock
+data/*.tmp
+data/.approval-journal.json

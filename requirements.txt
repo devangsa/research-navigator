@@ -1,0 +1,17 @@
+anthropic
+openai
+python-dotenv
+httpx
+httpx2
+requests
+pandas
+streamlit
+pypdf
+ipykernel
+truststore
+jsonschema
+pydantic>=2,<3
+filelock
+pytest
+hypha-rpc
+rich

@@ -1,10 +1,28 @@
 [project]
-name = "scilifelab-hackathon-20261201"
+name = "ai4access-research-navigator"
 version = "0.1.0"
-description = "SciLifeLab AI Hackathon 2026-12-01 project"
+description = "AI4Access imaging service discovery and owner-governed pathway compiler"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
-    "openai>=1.0",
-    "python-dotenv>=1.0",
+  "anthropic",
+  "openai",
+  "python-dotenv",
+  "httpx",
+  "httpx2",
+  "requests",
+  "pandas",
+  "streamlit",
+  "pypdf",
+  "ipykernel",
+  "truststore",
+  "jsonschema",
+  "pydantic>=2,<3",
+  "filelock",
+  "pytest",
+  "hypha-rpc",
+  "rich"
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

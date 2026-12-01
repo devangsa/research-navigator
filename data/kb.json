@@ -1,5 +1,5 @@
 {
-  "demo_notice": "All records and approvals are SYNTHETIC fixtures. Not verified Euro-BioImaging service claims.",
+  "demo_notice": "All records and approvals are SYNTHETIC fixtures. Not verified real-world service claims.",
   "technologies": [
     {
       "id": "lattice",
@@ -61,7 +61,7 @@
   "nodes": [
     {
       "id": "embl",
-      "name": "EMBL Node [synthetic demo]",
+      "name": "Training Node A [synthetic demo]",
       "source_url": "demo://ai4access/embl",
       "approval_status": "verified_by_owner",
       "evidence": {
@@ -81,7 +81,7 @@
     },
     {
       "id": "sweden",
-      "name": "Swedish BioImaging / SciLifeLab [synthetic demo]",
+      "name": "Training Node B [synthetic demo]",
       "source_url": "demo://ai4access/sweden",
       "approval_status": "verified_by_owner",
       "evidence": {
@@ -101,7 +101,7 @@
     },
     {
       "id": "finland",
-      "name": "FIN-EuroBioImaging [synthetic demo]",
+      "name": "Training Node C [synthetic demo]",
       "source_url": "demo://ai4access/finland",
       "approval_status": "verified_by_owner",
       "evidence": {

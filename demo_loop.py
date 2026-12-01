@@ -55,7 +55,7 @@ def render_pathway(console, blueprint):
 def main(console=None):
     # Fixed upper width is readable on a projector and when redirected to a file.
     console = console or Console(width=132, highlight=False)
-    console.print(Panel(Text('Euro-BioImaging Research Navigator (AI4Access) — Live Governance & Pathway Demo', justify='center', style='bold cyan'), border_style='cyan'))
+    console.print(Panel(Text('Research Navigator — Live Governance & Pathway Demo', justify='center', style='bold cyan'), border_style='cyan'))
     console.print(Panel('SYNTHETIC OFFLINE DEMO: simulated owners, capabilities and approvals. '
                         'demo:// citations are training references, not verified institutional claims. '
                         'No model call, portal submission or live service update occurs.', border_style='yellow'))
@@ -133,7 +133,7 @@ def main(console=None):
             ('Funding status', 'funding_status'), ('Next action', 'next_action'), ('Submission status', 'submission_status'),
         ):
             portal.add_row(label, Text(display_value(handoff[key])))
-        console.print(Panel(portal, title='Euro-BioImaging Access Portal Pre-Fill Summary', border_style='green'))
+        console.print(Panel(portal, title='Access Portal Pre-Fill Summary', border_style='green'))
 
 
 if __name__ == '__main__':

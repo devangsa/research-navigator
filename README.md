@@ -1,18 +1,18 @@
 # Research Navigator
 
-An AI-assisted single entry point for discovering Euro-BioImaging services, with a deterministic pathway compiler and owner-governed knowledge curation.
+An AI-assisted single entry point for discovering research imaging services, with a deterministic pathway compiler and owner-governed knowledge curation.
 
-Built for the [SciLifeLab AI Hackathon, 1 December 2026](https://www.scilifelab.se/event/hackathon-ai-agents-transforming-life-sciences-medicine-and-healthcare/), using the [official repository template](https://github.com/ScilifelabDataCentre/scilifelab-hackathon-20261201).
+Built for the [event organiser AI Hackathon, 1 December 2026](https://www.scilifelab.se/event/hackathon-ai-agents-transforming-life-sciences-medicine-and-healthcare/), using the [official repository template](https://github.com/ScilifelabDataCentre/scilifelab-hackathon-20261201).
 
 ## Team
 
-**Team name:** AI4Access / Research Navigator
+**Team name:** Research Navigator
 
 | Name | Affiliation | GitHub |
 |------|-------------|--------|
-| devangsa | Thermo Fisher Scientific (hackathon participant) | [@devangsa](https://github.com/devangsa) |
+| devangsa | Independent hackathon participant | [@devangsa](https://github.com/devangsa) |
 
-Additional consortium/team contributors can be added by their owners. This is a participant prototype, not an official Euro-BioImaging service or endorsement by the listed organisations.
+Additional consortium/team contributors can be added by their owners. This is a participant prototype, not an official research imaging service or endorsement by the listed organisations.
 
 ## Project description
 
@@ -82,7 +82,7 @@ uv run python -m pytest -q
 
 ### API key
 
-The [SciLifeLab Open LLM portal](https://openllm.scilifelab.se/) provides organiser-managed model access. Store your private key in `.env`, which is ignored by Git.
+The [event organiser Open LLM portal](https://openllm.scilifelab.se/) provides organiser-managed model access. Store your private key in `.env`, which is ignored by Git.
 
 | Variable | Purpose |
 |----------|---------|

@@ -34,7 +34,7 @@ def show_records(title, records):
 
 def show_live_result(result):
     st.divider()
-    st.success('AI agent run completed using your configured model and live Hypha tools.')
+    st.success('AI agent run completed using your configured model and live knowledge tools.')
     st.caption(f'Live source: {result["source_base"]}')
     st.subheader('What the agent understood')
     st.text(result['request']['raw_problem_text'])
@@ -70,7 +70,7 @@ def show_live_result(result):
         st.write('These are candidates for a feasibility discussion, not confirmed eligible services.')
         st.download_button('Download access enquiry draft', json.dumps(draft, indent=2),
             file_name='access-enquiry-draft.json', mime='application/json')
-        st.link_button('Open Euro-BioImaging Access Portal', draft['portal_url'])
+        st.link_button('Open Access Portal', draft['portal_url'])
         st.caption('Prepared locally. No fields are transferred or submitted automatically.')
     with st.expander('Agent activity and full owner evidence'):
         st.json(result['trace'])
@@ -80,10 +80,10 @@ def show_live_result(result):
 
 
 def main():
-    st.caption('AI4Access · Euro-BioImaging')
+    st.caption('Research service discovery')
     st.title('Find an imaging pathway')
-    st.write('Give the AI agent one research task. It interprets the problem, reads live Hypha services and prepares sourced next steps.')
-    st.caption('Live mode sends your question to your configured model and queries public Hypha services. '
+    st.write('Give the AI agent one research task. It interprets the problem, reads live knowledge services and prepares sourced next steps.')
+    st.caption('Live mode sends your question to your configured model and queries public knowledge services. '
                'Nothing is submitted to the Access Portal. Training modes use clearly labelled synthetic data.')
     if 'training_directory' not in st.session_state:
         directory = TemporaryDirectory(prefix='ai4access-form-')
@@ -92,7 +92,7 @@ def main():
     with st.form('research_intake'):
         question = st.text_area('Your research question', value=ZEBRAFISH_QUESTION, height=145,
             max_chars=20000, help='Describe your sample, scientific goal and any temperature, duration or biosafety requirements.')
-        dataset = st.selectbox('Knowledge base', ['Live AI agent · model + Hypha', 'Reviewed training example (synthetic)', 'Current local knowledge base'])
+        dataset = st.selectbox('Knowledge base', ['Live AI agent · model + knowledge services', 'Reviewed training example (synthetic)', 'Current local knowledge base'])
         applicant = st.selectbox('Applicant type (for funding lookup)', ['Not specified', 'SME / start-up', 'Academic', 'Large company'])
         use_model = st.checkbox('Use AI parsing in local training modes too', value=False,
             help='Live AI agent mode always uses the configured model. This switch applies only to local modes.')
@@ -120,7 +120,7 @@ def main():
         except ValueError as error:
             st.error(str(error))
         except Exception as error:
-            st.error(f'The agent could not finish ({type(error).__name__}). Check model credentials and live Hypha availability. '
+            st.error(f'The agent could not finish ({type(error).__name__}). Check model credentials and live knowledge service availability. '
                      'No synthetic result has been substituted. You can explicitly select a local training mode.')
     if 'live_agent_result' in st.session_state:
         show_live_result(st.session_state.live_agent_result)
@@ -176,7 +176,7 @@ def main():
         st.table([{'Field': key, 'Value': ', '.join(value) if isinstance(value, list) else str(value)} for key, value in handoff.items()])
         st.download_button('Download Access Portal pre-fill', json.dumps(handoff, indent=2),
             file_name='access-portal-prefill.json', mime='application/json')
-        st.link_button('Open Euro-BioImaging Access Portal', handoff['portal_url'])
+        st.link_button('Open Access Portal', handoff['portal_url'])
         st.caption('Opening the portal does not automatically transfer or submit these fields. Funding labels are suggestions to check.')
     else:
         st.info('A pre-fill is available once the verified pathway is complete. Resolve missing evidence through owner review.')

@@ -18,9 +18,9 @@ for key, default in {"messages": [], "profile": {}, "navigation_state": {"sample
         st.session_state[key] = default
 
 with st.sidebar:
-    st.markdown("### AI4Access")
+    st.markdown("### Research Navigator")
     st.caption("Research Navigator")
-    st.caption("Euro-BioImaging service discovery")
+    st.caption("Research imaging service discovery")
     st.link_button("Browse all services", PORTAL_URL, use_container_width=True)
     st.link_button("Get expert advice", HELP_URL, use_container_width=True)
     st.divider()
@@ -43,7 +43,7 @@ with st.sidebar:
         with st.expander("Connection and owner history"):
             st.code(os.getenv("HYPHA_SERVICES_URL") or DEFAULT_BASE, language=None, wrap_lines=True)
             st.caption(f"Model: {provider} / {model_name}" if ready else configuration_message)
-            if st.button("Check Hypha connection"):
+            if st.button("Check knowledge connection"):
                 kb = HyphaKnowledge()
                 try:
                     tools = kb.discover()
@@ -68,7 +68,7 @@ with st.sidebar:
             if st.session_state.get("audit"):
                 st.json(st.session_state.audit)
 
-st.caption("AI4ACCESS · EURO-BIOIMAGING RESEARCH NAVIGATOR")
+st.caption("RESEARCH NAVIGATOR")
 st.title("From your scientific question to the right imaging pathway")
 st.write("A single entry point to imaging technologies, expertise, analysis workflows and data services. Start with your sample and research question; we will narrow the connected options with you.")
 st.caption("Hackathon prototype using public records. Sources may be snapshots; the facility confirms feasibility, availability and costs.")
@@ -232,7 +232,7 @@ with discover_tab:
                 if not goal.strip():
                     st.warning("Add your scientific goal so the assistant can help identify a useful next step.")
                 else:
-                    pending_question = "Help me find suitable Euro-BioImaging services for this research brief. Explain the evidence-backed options and what needs expert confirmation. Ask only the most useful missing questions and guide me to an enquiry or access proposal.\n\n" + brief_text(st.session_state.profile)
+                    pending_question = "Help me find suitable research imaging services for this research brief. Explain the evidence-backed options and what needs expert confirmation. Ask only the most useful missing questions and guide me to an enquiry or access proposal.\n\n" + brief_text(st.session_state.profile)
             else:
                 st.success("Brief saved in this session. Open Prepare an enquiry or Prepare an access proposal to build your draft.")
     for index, item in enumerate(st.session_state.messages):

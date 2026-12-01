@@ -1,0 +1,17 @@
+[
+  {
+    "entity_id": "embl",
+    "url": "demo://ai4access/reference/embl",
+    "path": "embl.txt"
+  },
+  {
+    "entity_id": "sweden",
+    "url": "demo://ai4access/reference/sweden",
+    "path": "sweden.txt"
+  },
+  {
+    "entity_id": "finland",
+    "url": "demo://ai4access/reference/finland",
+    "path": "finland.txt"
+  }
+]

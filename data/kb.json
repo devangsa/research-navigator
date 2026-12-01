@@ -1,0 +1,175 @@
+{
+  "demo_notice": "All records and approvals are SYNTHETIC fixtures. Not verified Euro-BioImaging service claims.",
+  "technologies": [
+    {
+      "id": "lattice",
+      "name": "Lattice Light Sheet Microscopy [synthetic demo]",
+      "source_url": "demo://ai4access/lattice",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "sample_type": {
+          "source_url": "demo://ai4access/lattice",
+          "evidence_quote": "sample_type: \"live zebrafish embryos\""
+        },
+        "biological_applications": {
+          "source_url": "demo://ai4access/lattice",
+          "evidence_quote": "biological_applications: [\"live development\"]"
+        },
+        "output_format": {
+          "source_url": "demo://ai4access/lattice",
+          "evidence_quote": "output_format: \"OME-Zarr\""
+        }
+      },
+      "modality_category": "light microscopy",
+      "biological_applications": [
+        "live development"
+      ],
+      "capabilities": {
+        "sample_type": "live zebrafish embryos",
+        "output_format": "OME-Zarr"
+      }
+    },
+    {
+      "id": "cryo",
+      "name": "Cryo-EM [synthetic demo]",
+      "source_url": "demo://ai4access/cryo",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "sample_type": {
+          "source_url": "demo://ai4access/cryo",
+          "evidence_quote": "sample_type: \"purified proteins\""
+        },
+        "biological_applications": {
+          "source_url": "demo://ai4access/cryo",
+          "evidence_quote": "biological_applications: [\"protein structure\"]"
+        },
+        "output_format": {
+          "source_url": "demo://ai4access/cryo",
+          "evidence_quote": "output_format: \"MRC\""
+        }
+      },
+      "modality_category": "electron microscopy",
+      "biological_applications": [
+        "protein structure"
+      ],
+      "capabilities": {
+        "sample_type": "purified proteins",
+        "output_format": "MRC"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "embl",
+      "name": "EMBL Node [synthetic demo]",
+      "source_url": "demo://ai4access/embl",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "technology_ids": {
+          "source_url": "demo://ai4access/embl",
+          "evidence_quote": "technology_ids: [\"lattice\"]"
+        }
+      },
+      "country": "Germany",
+      "facilities": [
+        "Synthetic training facility"
+      ],
+      "technology_ids": [
+        "lattice"
+      ],
+      "capabilities": {}
+    },
+    {
+      "id": "sweden",
+      "name": "Swedish BioImaging / SciLifeLab [synthetic demo]",
+      "source_url": "demo://ai4access/sweden",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "technology_ids": {
+          "source_url": "demo://ai4access/sweden",
+          "evidence_quote": "technology_ids: [\"lattice\"]"
+        }
+      },
+      "country": "Sweden",
+      "facilities": [
+        "Synthetic training facility"
+      ],
+      "technology_ids": [
+        "lattice"
+      ],
+      "capabilities": {}
+    },
+    {
+      "id": "finland",
+      "name": "FIN-EuroBioImaging [synthetic demo]",
+      "source_url": "demo://ai4access/finland",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "technology_ids": {
+          "source_url": "demo://ai4access/finland",
+          "evidence_quote": "technology_ids: [\"lattice\"]"
+        }
+      },
+      "country": "Finland",
+      "facilities": [
+        "Synthetic training facility"
+      ],
+      "technology_ids": [
+        "lattice"
+      ],
+      "capabilities": {}
+    }
+  ],
+  "analysis_workflows": [
+    {
+      "id": "bigstitcher",
+      "name": "Fiji BigStitcher [synthetic demo]",
+      "source_url": "demo://ai4access/bigstitcher",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "supported_modalities": {
+          "source_url": "demo://ai4access/bigstitcher",
+          "evidence_quote": "supported_modalities: [\"light microscopy\"]"
+        }
+      },
+      "supported_modalities": [
+        "light microscopy"
+      ],
+      "description": "Synthetic modality compatibility for stitching demo."
+    }
+  ],
+  "data_services": [
+    {
+      "id": "omezarr",
+      "name": "OME-Zarr data hosting [synthetic demo]",
+      "source_url": "demo://ai4access/omezarr",
+      "approval_status": "verified_by_owner",
+      "evidence": {
+        "supported_formats": {
+          "source_url": "demo://ai4access/omezarr",
+          "evidence_quote": "supported_formats: [\"OME-Zarr\"]"
+        }
+      },
+      "supported_formats": [
+        "OME-Zarr"
+      ],
+      "description": "Synthetic hosting service; no real deposit or capacity guarantee."
+    }
+  ],
+  "schema_fields": [
+    {
+      "field_name": "sample_type",
+      "entity_type": "Technology",
+      "data_type": "string",
+      "description": "Synthetic controlled vocabulary / format",
+      "approval_status": "verified_by_owner"
+    },
+    {
+      "field_name": "output_format",
+      "entity_type": "Technology",
+      "data_type": "string",
+      "description": "Synthetic controlled vocabulary / format",
+      "approval_status": "verified_by_owner"
+    }
+  ]
+}

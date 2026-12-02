@@ -109,18 +109,7 @@ Set `HYPHA_TOKEN` locally for authenticated registration. RPCs include `compile_
 
 `NAVIGATOR_PARSER_MODE=offline` disables model use in the local text parser. `NAVIGATOR_ACQUISITION_MODE=llm` enables optional strict structured source extraction; deterministic extraction is the default. Live AI mode explicitly reports model failures and never substitutes synthetic results. It follows the current workspace advertised by the supplied POC page, since anonymous workspace addresses change on restart.
 
-### Repository structure
-
-| Path | Role |
-|------|------|
-| `research_navigator/` | Strict schema, verified-KB compiler, live agent, acquisition and governance |
-| `pathway_form.py` | Single-question web form, evidence and downloadable handoff |
-| `demo_loop.py` | Offline Morning Fail -> Tonight Answer demonstration |
-| `data/` | Clearly labelled synthetic KB, references and simulated owner registry |
-| `tests/` | Offline regression, governance, parser and web-form tests |
-| `navigator_agent/` | Preserved prototype helpers, provider transport and public-source safety logic |
-| `navigator_app.py` | Legacy conversational prototype; not the current single-shot interface |
-| `research-navigator/evidence/` | Minimal public source snapshots required by regression tests |
+ 
 | `docs/DEVELOPMENT.md` | Detailed development and legacy notes |
 
 Real deployment requires verified service records, authenticated owners, portal integration and current access/funding checks. This public repository contains no API keys, `.env`, virtual environment, local session logs or evaluation transcripts. Template licensing is retained in [LICENSE](LICENSE).
